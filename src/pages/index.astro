@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
+import logo from '../pics/mopplo_icon.png';
 
 const contactLinks = [
-  site.links.x && { label: 'X', href: site.links.x },
+  site.links.x && { label: '@mopplolabs', href: site.links.x },
   site.links.github && { label: 'GitHub', href: site.links.github },
   site.links.email && { label: 'Email', href: `mailto:${site.links.email}` },
 ].filter(Boolean) as { label: string; href: string }[];
@@ -12,7 +13,10 @@ const contactLinks = [
 <BaseLayout>
   <main>
     <header class="site-header" aria-label="Site header">
-      <a class="wordmark" href="/">Mopplo<span>.</span></a>
+      <a class="wordmark" href="/">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="Mopplo logo" />
+        <span>Mopplo<i>.</i></span>
+      </a>
       <a class="status" href="#now">Currently building</a>
     </header>
 
@@ -67,8 +71,9 @@ const contactLinks = [
 <style>
   main { max-width: 1440px; margin: auto; padding: 26px clamp(24px, 5vw, 80px) 28px; min-height: 100svh; display: flex; flex-direction: column; }
   .site-header { display: flex; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: .02em; }
-  .wordmark { font-size: 19px; font-weight: 650; text-decoration: none; letter-spacing: -.06em; }
-  .wordmark span { color: #bd563d; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; color: #171713; font-size: 19px; font-weight: 650; text-decoration: none; letter-spacing: -.06em; }
+  .wordmark img { width: 24px; height: 24px; object-fit: cover; border-radius: 6px; }
+  .wordmark i { color: #bd563d; font-style: normal; }
   .status { color: #5d5b54; text-decoration: none; border-bottom: 1px solid #bcb8ad; padding-bottom: 2px; }
   .hero { padding: clamp(110px, 17vw, 230px) 0 clamp(95px, 13vw, 170px); }
   .eyebrow, .section-label { color: #77736a; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
