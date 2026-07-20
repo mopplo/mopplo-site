@@ -20,4 +20,4 @@ Use `npm run build` to create the production output in `dist/`.
 
 ## Updating public links
 
-Edit `src/config/site.ts`. Any empty profile link stays hidden from the page.
+Edit `src/config/site.ts`. The current public profiles are X (`@mopplolabs`), GitHub, and email; any empty profile link stays hidden from the page.
